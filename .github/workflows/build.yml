@@ -29,5 +29,5 @@ jobs:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           APK=$(find android/app/build/outputs/apk/debug -name '*.apk' | head -1)
-          cp "$APK" Lili-1.0.6.apk
-          gh release create v1.0.6 Lili-1.0.6.apk --title "Lili 1.0.6" --notes "Lili focus app" || gh release upload v1.0.6 Lili-1.0.6.apk --clobber
+          cp "$APK" Lili-1.0.7.apk
+          gh release create v1.0.7 Lili-1.0.7.apk --title "Lili 1.0.7" --notes "Lili focus app" || gh release upload v1.0.7 Lili-1.0.7.apk --clobber
