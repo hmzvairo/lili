@@ -19,15 +19,18 @@ jobs:
         with:
           distribution: temurin
           java-version: '17'
-      - name: Build debug APK
+      - name: Setup Android SDK
+        uses: android-actions/setup-android@v3
+      - name: Build release APK
         working-directory: android
         run: |
           chmod +x gradlew
-          ./gradlew assembleDebug --no-daemon
+          ./gradlew assembleRelease --no-daemon
       - name: Publish release
         env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_TOKEN: ${{ github.token }}
         run: |
-          APK=$(find android/app/build/outputs/apk/debug -name '*.apk' | head -1)
-          cp "$APK" Lili-1.0.12.apk
-          gh release create v1.0.12 Lili-1.0.12.apk --title "Lili 1.0.12" --notes "Lili focus app" || gh release upload v1.0.12 Lili-1.0.12.apk --clobber
+          APK=$(find android/app/build/outputs/apk/release -name '*.apk' | head -1)
+          echo "Built: $APK"
+          cp "$APK" Lili-1.0.13.apk
+          gh release create v1.0.13 Lili-1.0.13.apk --title "Lili 1.0.13" --notes "Lili focus app" || gh release upload v1.0.13 Lili-1.0.13.apk --clobber
