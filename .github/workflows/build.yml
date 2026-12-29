@@ -30,5 +30,5 @@ jobs:
         run: |
           APK=$(find android/app/build/outputs/apk/release -name '*.apk' | head -1)
           echo "Built: $APK"
-          cp "$APK" Lili-1.0.16.apk
-          gh release create v1.0.16 Lili-1.0.16.apk --title "Lili 1.0.16" --notes "Lili focus app" || gh release upload v1.0.16 Lili-1.0.16.apk --clobber
+          cp "$APK" Lili-1.0.17.apk
+          gh release create v1.0.17 Lili-1.0.17.apk --title "Lili 1.0.17" --notes "Lili focus app" || gh release upload v1.0.17 Lili-1.0.17.apk --clobber
